@@ -1,1 +1,109 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | The Bag Bar</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-page {
+      max-width: 650px;
+      margin: 60px auto;
+      padding: 25px;
+    }
+    .checkout-page h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+    .checkout-page input,
+    .checkout-page textarea {
+      width: 100%;
+      padding: 15px;
+      margin: 9px 0 18px;
+      background: white;
+      border: 1px solid #d9cbbb;
+      font: inherit;
+    }
+    .checkout-page label {
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .checkout-page button {
+      width: 100%;
+      margin-top: 20px;
+    }
+    #order-summary {
+      background: #eee5d8;
+      padding: 20px;
+      margin: 25px 0;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">THE BAG BAR.</a>
+  </header>
+
+  <main class="checkout-page">
+    <p class="eyebrow">ALMOST YOURS</p>
+    <h1>Checkout.</h1>
+    <p>Complete your delivery information.</p>
+
+    <div id="order-summary"></div>
+
+    <form id="order-form">
+      <label>FULL NAME</label>
+      <input id="name" required placeholder="Your full name">
+
+      <label>PHONE NUMBER</label>
+      <input id="phone" type="tel" required placeholder="03XXXXXXXXX">
+
+      <label>EMAIL</label>
+      <input id="email" type="email" placeholder="Your email">
+
+      <label>CITY</label>
+      <input id="city" required placeholder="Your city">
+
+      <label>COMPLETE DELIVERY ADDRESS</label>
+      <textarea id="address" required rows="4" placeholder="House, street, area"></textarea>
+
+      <label>PAYMENT METHOD</label>
+      <p>Cash on Delivery (COD)</p>
+
+      <button type="submit">PLACE ORDER</button>
+    </form>
+  </main>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("bagBarCart") || "[]");
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("order-summary").innerHTML =
+      cart.length
+      ? cart.map(item =>
+          `<div>${item.name} × ${item.quantity} — Rs. ${(item.price * item.quantity).toLocaleString("en-PK")}</div>`
+        ).join("") + `<hr><strong>Total: Rs. ${total.toLocaleString("en-PK")}</strong>`
+      : "Your shopping bag is empty.";
+
+    document.getElementById("order-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (!cart.length) {
+        alert("Your shopping bag is empty.");
+        return;
+      }
+
+      alert("Checkout demo only. No order has been submitted. A secure order system will be connected before launch.");
+    });
+  </script>
+
+</body>
+</html>
+
