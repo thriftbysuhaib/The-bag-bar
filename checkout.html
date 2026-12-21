@@ -2,107 +2,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout | The Bag Bar</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .checkout-page {
-      max-width: 650px;
-      margin: 60px auto;
-      padding: 25px;
-    }
-    .checkout-page h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
-      margin-bottom: 12px;
-    }
-    .checkout-page input,
-    .checkout-page textarea {
-      width: 100%;
-      padding: 15px;
-      margin: 9px 0 18px;
-      background: white;
-      border: 1px solid #d9cbbb;
-      font: inherit;
-    }
-    .checkout-page label {
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-    .checkout-page button {
-      width: 100%;
-      margin-top: 20px;
-    }
-    #order-summary {
-      background: #eee5d8;
-      padding: 20px;
-      margin: 25px 0;
-      line-height: 2;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | The Bag Bar</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f5ef;
+  color: #38291f;
+}
+
+header {
+  text-align: center;
+  padding: 25px 15px;
+  background: #eee5d8;
+}
+
+header h1 {
+  letter-spacing: 4px;
+  font-size: 27px;
+}
+
+header p {
+  margin-top: 7px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+header a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #38291f;
+}
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 25px;
+}
+
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 15px 0 7px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd2c5;
+  border-radius: 5px;
+  font-size: 14px;
+  background: #fffdfb;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.payment {
+  padding: 15px;
+  background: #f8f5ef;
+  margin-top: 20px;
+  border-radius: 6px;
+}
+
+.payment label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.payment input {
+  width: auto;
+}
+
+.item {
+  display: flex;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee5d8;
+}
+
+.item img {
+  width: 75px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.item-details p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.total {
+  border-top: 1px solid #ddd2c5;
+  padding-top: 17px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  background: #38291f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #806b59;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width: 650px) {
+  .container {
+    grid-template-columns: 1fr;
+    margin: 15px auto;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <a href="index.html" class="logo">THE BAG BAR.</a>
-  </header>
+<header>
+  <h1>THE BAG BAR</h1>
+  <p>CARRY YOUR STYLE.</p>
+  <a href="index.html">← Continue Shopping</a>
+</header>
 
-  <main class="checkout-page">
-    <p class="eyebrow">ALMOST YOURS</p>
-    <h1>Checkout.</h1>
-    <p>Complete your delivery information.</p>
+<div class="container">
 
-    <div id="order-summary"></div>
+  <section class="section">
+    <h2>Delivery Details</h2>
 
-    <form id="order-form">
-      <label>FULL NAME</label>
-      <input id="name" required placeholder="Your full name">
+    <form id="checkout-form">
 
-      <label>PHONE NUMBER</label>
-      <input id="phone" type="tel" required placeholder="03XXXXXXXXX">
+      <label>Full Name</label>
+      <input type="text" id="name" required placeholder="Your full name">
 
-      <label>EMAIL</label>
-      <input id="email" type="email" placeholder="Your email">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" required
+      pattern="[0-9+\-\s]{10,15}" placeholder="03XXXXXXXXX">
 
-      <label>CITY</label>
-      <input id="city" required placeholder="Your city">
+      <label>Email Address (Optional)</label>
+      <input type="email" id="email" placeholder="Your email">
 
-      <label>COMPLETE DELIVERY ADDRESS</label>
-      <textarea id="address" required rows="4" placeholder="House, street, area"></textarea>
+      <label>City</label>
+      <input type="text" id="city" required placeholder="Your city">
 
-      <label>PAYMENT METHOD</label>
-      <p>Cash on Delivery (COD)</p>
+      <label>Complete Delivery Address</label>
+      <textarea id="address" required
+      placeholder="House number, street, area, etc."></textarea>
+
+      <div class="payment">
+        <label>
+          <input type="radio" name="payment" value="Cash on Delivery" checked>
+          Cash on Delivery (COD)
+        </label>
+      </div>
 
       <button type="submit">PLACE ORDER</button>
+
     </form>
-  </main>
+  </section>
 
-  <script>
-    const cart = JSON.parse(localStorage.getItem("bagBarCart") || "[]");
+  <section class="section">
+    <h2>Your Order</h2>
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    );
+    <div id="order-items"></div>
 
-    document.getElementById("order-summary").innerHTML =
-      cart.length
-      ? cart.map(item =>
-          `<div>${item.name} × ${item.quantity} — Rs. ${(item.price * item.quantity).toLocaleString("en-PK")}</div>`
-        ).join("") + `<hr><strong>Total: Rs. ${total.toLocaleString("en-PK")}</strong>`
-      : "Your shopping bag is empty.";
+    <div class="summary-line">
+      <span>Subtotal</span>
+      <span id="subtotal">Rs. 0</span>
+    </div>
 
-    document.getElementById("order-form").addEventListener("submit", function(e) {
-      e.preventDefault();
+    <div class="summary-line">
+      <span>Delivery</span>
+      <span>Calculated later</span>
+    </div>
 
-      if (!cart.length) {
-        alert("Your shopping bag is empty.");
-        return;
-      }
+    <div class="summary-line total">
+      <span>Total</span>
+      <span id="total">Rs. 0</span>
+    </div>
+  </section>
 
-      alert("Checkout demo only. No order has been submitted. A secure order system will be connected before launch.");
-    });
-  </script>
+</div>
+
+<footer>
+  THE BAG BAR © 2026 | CARRY YOUR STYLE
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("bagBarCart")) || [];
+
+const formatPrice = price =>
+  "Rs. " + Number(price).toLocaleString("en-PK");
+
+function renderOrder() {
+  const container = document.getElementById("order-items");
+
+  if (!cart.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <p>Your bag is empty.</p>
+        <a href="index.html">Shop Now</a>
+      </div>
+    `;
+    document.querySelector("button[type=submit]").disabled = true;
+    document.querySelector("button[type=submit]").style.opacity = "0.5";
+    return;
+  }
+
+  let subtotal = 0;
+
+  container.innerHTML = cart.map(item => {
+    const quantity = Math.max(1, Number(item.quantity) || 1);
+    const price = Number(item.price) || 0;
+    const lineTotal = price * quantity;
+
+    subtotal += lineTotal;
+
+    return `
+      <div class="item">
+        <img src="${item.image}" alt="${item.name}">
+        <div class="item-details">
+          <h3>${item.name}</h3>
+          <p>Quantity: ${quantity}</p>
+          <p>${formatPrice(lineTotal)}</p>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("subtotal").textContent = formatPrice(subtotal);
+  document.getElementById("total").textContent = formatPrice(subtotal);
+}
+
+renderOrder();
+
+document.getElementById("checkout-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!cart.length) {
+    alert("Your bag is empty!");
+    return;
+  }
+
+  const order = {
+    orderNumber: "TBB-" + Date.now(),
+    customer: document.getElementById("name").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    address: document.getElementById("address").value.trim(),
+    payment: "Cash on Delivery",
+    items: cart,
+    total: cart.reduce((sum, item) =>
+      sum + Number(item.price) * Number(item.quantity), 0),
+    date: new Date().toISOString()
+  };
+
+  // Demo only: order stays in this browser.
+  localStorage.setItem("bagBarLastOrder", JSON.stringify(order));
+
+  alert(
+    "Thank you for shopping at The Bag Bar!\n\n" +
+    "Your order details have been saved in this browser.\n" +
+    "Order ID: " + order.orderNumber +
+    "\n\nThis is a demo. The store owner has NOT received your order."
+  );
+
+});
+</script>
 
 </body>
 </html>
