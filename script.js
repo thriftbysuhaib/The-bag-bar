@@ -1,4 +1,10 @@
 
+// =================================
+// THE BAG BAR - MAIN JAVASCRIPT
+// =================================
+
+// PRODUCT COLLECTION
+
 const products = [
   {
     id: 1,
@@ -26,72 +32,157 @@ const products = [
   }
 ];
 
-let cart = JSON.parse(localStorage.getItem("bagBarCart") || "[]");
+// SHOPPING CART
+
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("bagBarCart") || "[]");
+  if (!Array.isArray(cart)) cart = [];
+} catch {
+  cart = [];
+}
+
+// DISPLAY PRODUCTS
 
 function renderProducts() {
-  document.getElementById("products").innerHTML =
-    products.map(p => `
-      <div class="product">
-        <img src="${p.image}" alt="${p.name}">
-        <h3>${p.name}</h3>
-        <p>Rs. ${p.price.toLocaleString("en-PK")}</p>
-        <button onclick="addToCart(${p.id})">
-          ADD TO BAG +
-        </button>
-      </div>
-    `).join("");
+  const container = document.getElementById("products");
+
+  if (!container) return;
+
+  container.innerHTML = products.map(product => `
+    <div class="product">
+
+      <a href="product.html?id=${product.id}">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+      </a>
+
+      <h3>${product.name}</h3>
+
+      <p>Rs. ${product.price.toLocaleString("en-PK")}</p>
+
+      <a href="product.html?id=${product.id}">
+        <button type="button">VIEW PRODUCT ↗</button>
+      </a>
+
+      <button onclick="addToCart(${product.id})">
+        ADD TO BAG +
+      </button>
+
+    </div>
+  `).join("");
 }
+
+// SAVE CART
 
 function saveCart() {
   localStorage.setItem("bagBarCart", JSON.stringify(cart));
   renderCart();
 }
 
+// ADD TO CART
+
 function addToCart(id) {
   const product = products.find(p => p.id === id);
+
+  if (!product) return;
+
   const existing = cart.find(p => p.id === id);
 
   if (existing) {
     existing.quantity++;
   } else {
-    cart.push({...product, quantity: 1});
+    cart.push({
+      ...product,
+      quantity: 1
+    });
   }
 
   saveCart();
   toggleCart(true);
 }
 
+// CHANGE QUANTITY
+
 function changeQuantity(id, amount) {
   const item = cart.find(p => p.id === id);
+
   if (!item) return;
 
   item.quantity += amount;
+
   cart = cart.filter(p => p.quantity > 0);
+
   saveCart();
 }
 
-function renderCart() {
-  const count = cart.reduce((sum, p) => sum + p.quantity, 0);
-  const total = cart.reduce((sum, p) => sum + p.price * p.quantity, 0);
+// REMOVE PRODUCT
 
-  document.getElementById("count").textContent = count;
-  document.getElementById("total").textContent =
-    total.toLocaleString("en-PK");
-
-  document.getElementById("cart-items").innerHTML =
-    cart.length ? cart.map(p => `
-      <div style="padding:15px 0;border-bottom:1px solid #ddd">
-        <h3>${p.name}</h3>
-        <p>Rs. ${p.price.toLocaleString("en-PK")}</p>
-        <button onclick="changeQuantity(${p.id},-1)">−</button>
-        ${p.quantity}
-        <button onclick="changeQuantity(${p.id},1)">+</button>
-      </div>
-    `).join("") : "<p>Your bag is empty.</p>";
+function removeFromCart(id) {
+  cart = cart.filter(p => p.id !== id);
+  saveCart();
 }
+
+// DISPLAY CART
+
+function renderCart() {
+  const countElement = document.getElementById("count");
+  const totalElement = document.getElementById("total");
+  const itemsElement = document.getElementById("cart-items");
+
+  const count = cart.reduce(
+    (sum, p) => sum + p.quantity, 0
+  );
+
+  const total = cart.reduce(
+    (sum, p) => sum + p.price * p.quantity, 0
+  );
+
+  if (countElement) {
+    countElement.textContent = count;
+  }
+
+  if (totalElement) {
+    totalElement.textContent = total.toLocaleString("en-PK");
+  }
+
+  if (itemsElement) {
+    itemsElement.innerHTML = cart.length
+      ? cart.map(p => `
+        <div class="cart-item">
+
+          <div>
+            <strong>${p.name}</strong>
+
+            <p>Rs. ${p.price.toLocaleString("en-PK")}</p>
+
+            <button onclick="changeQuantity(${p.id}, -1)">−</button>
+
+            ${p.quantity}
+
+            <button onclick="changeQuantity(${p.id}, 1)">+</button>
+
+            <button onclick="removeFromCart(${p.id})">
+              REMOVE
+            </button>
+          </div>
+
+        </div>
+      `).join("")
+      : "<p>Your shopping bag is empty.</p>";
+  }
+}
+
+// OPEN AND CLOSE CART
 
 function toggleCart(forceOpen = false) {
   const cartElement = document.getElementById("cart");
+
+  if (!cartElement) return;
 
   if (forceOpen) {
     cartElement.classList.add("open");
@@ -100,15 +191,18 @@ function toggleCart(forceOpen = false) {
   }
 }
 
+// CHECKOUT
+
 function checkout() {
   if (cart.length === 0) {
     alert("Your shopping bag is empty!");
     return;
   }
 
-  alert("Your cart is ready! Checkout page coming next.");
+  window.location.href = "checkout.html";
 }
+
+// INITIALIZE WEBSITE
 
 renderProducts();
 renderCart();
-
