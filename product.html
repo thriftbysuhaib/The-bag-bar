@@ -6,87 +6,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product | The Bag Bar</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     .product-page {
-      max-width: 1100px;
-      margin: 55px auto;
+      max-width: 1000px;
+      margin: 50px auto;
       padding: 20px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 55px;
+      gap: 40px;
+      align-items: center;
     }
 
     .product-page img {
       width: 100%;
-      height: 500px;
+      border-radius: 12px;
       object-fit: cover;
     }
 
-    .details {
-      align-self: center;
+    .product-info h1 {
+      font-size: 32px;
+      color: #38291f;
     }
 
-    .details h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
+    .product-price {
+      font-size: 23px;
       margin: 20px 0;
     }
 
-    .details p {
-      color: #927d69;
-      line-height: 1.8;
+    .product-info input {
+      width: 70px;
+      padding: 12px;
       margin: 15px 0;
     }
 
-    .details button {
+    .product-info button {
+      display: block;
       width: 100%;
-      margin-top: 15px;
-      padding: 17px;
+      padding: 15px;
+      margin-top: 12px;
+      border: none;
+      background: #38291f;
+      color: white;
+      cursor: pointer;
+      letter-spacing: 1px;
     }
 
-    .back {
-      display: inline-block;
-      margin: 20px;
-      color: #604936;
+    .product-info button:hover {
+      background: #806b59;
     }
 
-    @media(max-width:650px) {
+    @media(max-width: 650px) {
       .product-page {
         grid-template-columns: 1fr;
-        gap: 25px;
-      }
-      .product-page img {
-        height: 350px;
+        margin: 20px auto;
       }
     }
   </style>
 </head>
+
 <body>
 
   <header>
-    <a class="logo" href="index.html">THE BAG BAR.</a>
+    <h2>THE BAG BAR</h2>
+    <p>Carry Your Style.</p>
+    <a href="index.html">← Back to Shop</a>
   </header>
 
-  <a class="back" href="index.html">← BACK TO SHOP</a>
-
   <main class="product-page">
-    <img id="product-image" alt="Handbag">
+    <img id="product-image" src="" alt="Handbag">
 
-    <div class="details">
-      <p>THE BAG BAR COLLECTION</p>
-      <h1 id="product-name"></h1>
-      <h2 id="product-price"></h2>
-      <p>
-        An elegant everyday essential.
-        Discover timeless style and effortless sophistication
-        with The Bag Bar.
-      </p>
+    <div class="product-info">
+      <h1 id="product-name">Loading...</h1>
+      <p class="product-price" id="product-price"></p>
 
-      <label for="quantity">Quantity</label>
-      <input id="quantity" type="number" value="1" min="1" max="10">
+      <p>Elegant style. Everyday luxury.</p>
 
-      <button onclick="addProduct()">ADD TO BAG</button>
-      <button onclick="buyNow()">BUY NOW</button>
+      <label for="quantity">Quantity:</label><br>
+      <input type="number" id="quantity" value="1" min="1" max="10">
+
+      <button onclick="addToCart()">
+        ADD TO BAG
+      </button>
+
+      <button onclick="buyNow()">
+        BUY NOW
+      </button>
     </div>
   </main>
 
@@ -96,65 +101,74 @@
         id: 1,
         name: "The Everyday Tote",
         price: 4500,
-        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900"
+        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800"
       },
       {
         id: 2,
         name: "Classic Shoulder Bag",
         price: 3800,
-        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900"
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800"
       },
       {
         id: 3,
         name: "The Mini Classic",
         price: 3200,
-        image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=900"
+        image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=800"
       },
       {
         id: 4,
         name: "Elegant Evening Bag",
         price: 5200,
-        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900"
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
       }
     ];
 
-    const id = Number(new URLSearchParams(location.search).get("id"));
-    const product = products.find(p => p.id === id);
+    const params = new URLSearchParams(window.location.search);
+    const productId = Number(params.get("id"));
+
+    const product = products.find(p => p.id === productId);
 
     if (product) {
-      document.title = product.name + " | The Bag Bar";
+      document.getElementById("product-image").src = product.image;
       document.getElementById("product-name").textContent = product.name;
       document.getElementById("product-price").textContent =
         "Rs. " + product.price.toLocaleString("en-PK");
-      document.getElementById("product-image").src = product.image;
     } else {
-      document.querySelector(".product-page").innerHTML =
-        "<h2>Product not found. Please return to the shop.</h2>";
+      document.querySelector(".product-info").innerHTML =
+        "<h2>Product not found</h2><a href='index.html'>Back to Shop</a>";
     }
 
-    function addProduct() {
+    function addToCart() {
       if (!product) return;
 
-      let cart = JSON.parse(localStorage.getItem("bagBarCart") || "[]");
-      const quantity = Math.max(1, Math.min(10,
-        Number(document.getElementById("quantity").value) || 1
-      ));
+      const quantity = Math.max(
+        1,
+        Math.min(10, Number(document.getElementById("quantity").value) || 1)
+      );
 
-      const existing = cart.find(p => p.id === product.id);
+      let cart = JSON.parse(localStorage.getItem("bagBarCart")) || [];
+
+      const existing = cart.find(item => item.id === product.id);
 
       if (existing) {
         existing.quantity += quantity;
       } else {
-        cart.push({...product, quantity});
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          quantity: quantity
+        });
       }
 
       localStorage.setItem("bagBarCart", JSON.stringify(cart));
-      alert("Added to your bag!");
+
+      window.location.href = "checkout.html";
     }
 
     function buyNow() {
-      addProduct();
-      if (product) location.href = "checkout.html";
+      addToCart();
     }
   </script>
 
