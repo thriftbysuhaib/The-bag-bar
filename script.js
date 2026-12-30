@@ -3,32 +3,21 @@
 // THE BAG BAR - MAIN JAVASCRIPT
 // =================================
 
-// PRODUCT COLLECTION
+// REAL PRODUCT COLLECTION
 
 const products = [
   {
     id: 1,
-    name: "The Everyday Tote",
-    price: 4500,
-    image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700"
-  },
-  {
-    id: 2,
-    name: "Classic Shoulder Bag",
-    price: 3800,
-    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
-  },
-  {
-    id: 3,
-    name: "The Mini Classic",
-    price: 3200,
-    image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=700"
-  },
-  {
-    id: 4,
-    name: "Elegant Evening Bag",
-    price: 5200,
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700"
+    name: "The Signature Bag",
+    price: 2000,
+    image: "bag1-2.jpeg",
+    images: [
+      "bag1-2.jpeg",
+      "bag1-3.jpeg",
+      "bag1-4.jpeg",
+      "bag1-5.jpeg",
+      "bag1-6.jpeg"
+    ]
   }
 ];
 
@@ -97,7 +86,10 @@ function addToCart(id) {
     existing.quantity++;
   } else {
     cart.push({
-      ...product,
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
       quantity: 1
     });
   }
@@ -154,23 +146,18 @@ function renderCart() {
     itemsElement.innerHTML = cart.length
       ? cart.map(p => `
         <div class="cart-item">
-
           <div>
             <strong>${p.name}</strong>
-
             <p>Rs. ${p.price.toLocaleString("en-PK")}</p>
 
             <button onclick="changeQuantity(${p.id}, -1)">−</button>
-
             ${p.quantity}
-
             <button onclick="changeQuantity(${p.id}, 1)">+</button>
 
             <button onclick="removeFromCart(${p.id})">
               REMOVE
             </button>
           </div>
-
         </div>
       `).join("")
       : "<p>Your shopping bag is empty.</p>";
@@ -206,3 +193,4 @@ function checkout() {
 
 renderProducts();
 renderCart();
+
