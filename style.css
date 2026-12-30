@@ -226,7 +226,47 @@ footer p {
   .products {
     grid-template-columns: 1fr;
   }
+/* Laptop full-width layout fix */
 
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.hero {
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero img {
+  max-width: 100%;
+}
+
+.shop,
+.about,
+header,
+footer {
+  width: 100%;
+  max-width: 100%;
+}
+
+.products {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
   .product img {
     height: 350px;
   }
