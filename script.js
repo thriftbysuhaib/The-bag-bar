@@ -10,7 +10,7 @@ const products = [
     id: 1,
     name: "The Signature Bag",
     price: 2000,
-    image: "bag1-2.jpeg",
+    image: "bag1-2.jpeg.jpg",
     images: [
       "bag1-2.jpeg.jpg",
       "bag1-3.jpeg.jpg",
