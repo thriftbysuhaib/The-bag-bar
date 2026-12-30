@@ -12,11 +12,11 @@ const products = [
     price: 2000,
     image: "bag1-2.jpeg",
     images: [
-      "bag1-2.jpeg",
-      "bag1-3.jpeg",
-      "bag1-4.jpeg",
-      "bag1-5.jpeg",
-      "bag1-6.jpeg"
+      "bag1-2.jpeg.jpg",
+      "bag1-3.jpeg.jpg",
+      "bag1-4.jpeg.jpg",
+      "bag1-5.jpeg.jpg",
+      "bag1-6.jpeg.jpg"
     ]
   }
 ];
